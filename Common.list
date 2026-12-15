@@ -5,6 +5,8 @@ amsmath
 appendix
 arabi
 # array -> part of base installation
+atbegshi
+atveryend
 auxhook
 babel
 babel-english
@@ -23,12 +25,14 @@ cabin
 # calc -> part of base installation
 caption
 cleveref
+cm
 colortbl
 courier
 ctablestack
 datetime
 datetime2
 draftwatermark
+dvipdfmx
 ec
 enumitem
 epstopdf-pkg
@@ -46,6 +50,7 @@ fourier
 geometry
 gettitlestring
 glossaries
+glyphlist
 graphics
 graphics-cfg
 graphics-def
@@ -59,6 +64,7 @@ iftex
 infwarerr
 # inputenc -> part of base installation
 intcalc
+knuth-lib
 koma-script
 kvdefinekeys
 kvoptions
@@ -66,6 +72,8 @@ kvsetkeys
 l3kernel
 l3packages
 lastpage
+latex-firstaid
+latex-fonts
 latexmk
 latex-graphics-dev
 latex-tools
@@ -78,7 +86,9 @@ listofitems
 lm
 lm-math
 # longtable -> part of base installation
+ltxbase
 ltxcmds
+lua-uni-algos
 lualatex-math
 lualibs
 luaotfload
@@ -87,9 +97,13 @@ luatexbase
 makecell
 marvosym
 mdwtools
+miktex-dvipdfmx
+miktex-latex
+miktex-pdftex
 mptopdf
 # multicol -> part of base installation
 multirow
+nameref
 newunicodechar
 noto
 noto-emoji
@@ -99,6 +113,7 @@ parskip
 pdfescape
 pdflscape
 pdfpages
+pdftex
 pdftexcmds
 pgf
 placeins
@@ -118,12 +133,14 @@ stringenc
 tabstackengine
 # tabularx -> part of base installation
 tcolorbox
+tex-ini-files
 # textcomp -> part of base installation
 # tgheros -> part of base installation
 # tikz -> part of base installation
 tocbibind
 todonotes
 translations
+unicode-data
 unicode-math
 uniquecounter
 url
@@ -133,6 +150,7 @@ wasy
 wasysym
 wrapfig
 xcolor
+xetex
 xkeyval
 # xspace -> part of base installation
 xstring
