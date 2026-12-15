@@ -452,7 +452,18 @@ jobs:
     steps:
       - name: 🧜‍♀️ Check Mermaid
         run: |
-          sudo -u latex mmdc --version
+          printf -- "Node.js: %s, npm: %s, Mermaid CLI: %s\n" "$(node --version)" "$(npm --version)" "$(sudo -u latex mmdc --version)"
+          printf -- "graph LR\n  A[MiKTeX] --> B[Sphinx]\n" > /tmp/diagram.mmd
+          for format in svg pdf; do
+            sudo -u latex mmdc --input /tmp/diagram.mmd --output /tmp/diagram.${format}
+            # mmdc exits with 0 even if the browser didn't start, so check the output file
+            if [[ -s /tmp/diagram.${format} ]]; then
+              printf -- "Rendered '/tmp/diagram.%s' (%s bytes) as user 'latex' \x1b[92m[OK]\x1b[0m\n" "${format}" "$(stat -c %s /tmp/diagram.${format})"
+            else
+              printf -- "Rendering '/tmp/diagram.%s' as user 'latex' \x1b[91m[FAILED]\x1b[0m\n" "${format}"
+              exit 1
+            fi
+          done
 
       - name: 📥 Download artifacts 'sphinx-latex' from 'Sphinx' job
         uses: pyTooling/download-artifact@v8
