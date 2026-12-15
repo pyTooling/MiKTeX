@@ -20,6 +20,13 @@ ARG IMAGE
 
 FROM ${IMAGE}
 
+# Node.js LTS major version from NodeSource: Debian 13 ships Node.js 20, but e.g. Mermaid CLI 12 needs Node.js >= 22.13.
+ARG NODEJS_VERSION=24
+
+# Add NodeSource's repository, so a variant installing 'nodejs' gets Node.js LTS (incl. npm)
+RUN curl -fsSL https://deb.nodesource.com/gpgkey/nodesource-repo.gpg.key | gpg --dearmor -o /usr/share/keyrings/nodesource.gpg \
+ && echo "deb [signed-by=/usr/share/keyrings/nodesource.gpg] https://deb.nodesource.com/node_${NODEJS_VERSION}.x nodistro main" | tee /etc/apt/sources.list.d/nodesource.list
+
 # Install dependencies via apt-get
 RUN --mount=type=bind,target=/context \
     apt-get update \
@@ -28,8 +35,20 @@ RUN --mount=type=bind,target=/context \
  && apt-get clean
 # TODO: rm and clean can be replaced by `apt-get dist-clean`, when supported by all OS versions.
 
+# Browsers downloaded by npm packages (Puppeteer, e.g. used by Mermaid CLI) go to a shared directory instead of root's
+# home directory, so user 'latex' finds them.
+ENV PUPPETEER_CACHE_DIR=/usr/local/share/puppeteer
+
 RUN --mount=type=bind,target=/context \
     xargs --no-run-if-empty --exit --arg-file=/context/Install.npm npm install -g
+
+# Mermaid CLI: Chrome can't use its sandbox in a container. The wrapper '/usr/local/bin/mmdc' passes a Puppeteer
+# configuration with '--no-sandbox', unless the caller passes an own one.
+RUN --mount=type=bind,target=/context \
+    if [ -x /usr/bin/mmdc ]; then \
+      install -m 644 /context/puppeteer.json /usr/local/share/puppeteer/config.json \
+   && install -m 755 /context/mmdc.sh /usr/local/bin/mmdc; \
+    fi
 
 RUN --mount=type=bind,target=/context \
      miktex --admin --verbose packages update-package-database \
