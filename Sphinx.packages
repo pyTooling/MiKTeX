@@ -1,2 +1,2 @@
+# Node.js LTS from NodeSource (includes npm), see 'Dockerfile.Specific'
 nodejs
-npm
