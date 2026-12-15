@@ -1,2 +1,14 @@
 # Node.js LTS from NodeSource (includes npm), see 'Dockerfile.Specific'
 nodejs
+
+# Libraries of Chrome (headless shell), used by Mermaid CLI via Puppeteer
+libasound2t64
+libatk-bridge2.0-0t64
+libatk1.0-0t64
+libatspi2.0-0t64
+libnspr4
+libnss3
+libxcomposite1
+libxdamage1
+libxfixes3
+libxrandr2
