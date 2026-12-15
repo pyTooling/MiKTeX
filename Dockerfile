@@ -17,9 +17,13 @@
 # OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 ARG IMAGE
 ARG MIKTEX_SRC_REPO
+# MiKTeX package repository; default: CTAN mirror of FAU Erlangen (Germany). Without it, every MiKTeX process asks
+# api2.miktex.org for a mirror and uses the first one - an unreachable mirror broke runs ('Could not connect to server').
+ARG MIKTEX_REPOSITORY=https://ftp.fau.de/ctan/systems/win32/miktex/tm/packages/
 
 FROM ${IMAGE}
 ARG MIKTEX_SRC_REPO
+ARG MIKTEX_REPOSITORY
 
 # Install dependencies via apt-get
 RUN --mount=type=bind,target=/context \
@@ -49,6 +53,7 @@ RUN miktexsetup --shared=yes finish
 
 # Enable automatic package installations
 RUN initexmf --admin --set-config-value [MPM]AutoInstall=1
+RUN initexmf --admin --set-config-value [MPM]RemoteRepository=${MIKTEX_REPOSITORY}
 
 # Change line length settings in 'texmfapp.ini'
 RUN configFile="$(find /usr/local/share/miktex-texmf -name "texmfapp.ini" 2>/dev/null | head -n 1)"; \

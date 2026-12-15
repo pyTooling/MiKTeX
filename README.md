@@ -70,6 +70,9 @@ docker image run --rm -it -v $(pwd):/latex pytooling/miktex:latest
 ```
 
 ## MiKTeX Docker Image
+MiKTeX downloads packages from a fixed repository, by default the CTAN mirror of FAU Erlangen (Germany): build
+argument `MIKTEX_REPOSITORY` of `Dockerfile` (MiKTeX setting `[MPM]RemoteRepository`).
+
 ### Installed Tools
 
 Installed additional tools are:
@@ -113,8 +116,8 @@ MiKTeX:
 
 Additional Debian Packages: [Sphinx.packages](Sphinx.packages)
 * Node.js LTS (from [NodeSource](https://github.com/nodesource/distributions), incl. npm): [Sphinx.npm](Sphinx.npm)
-  * Mermaid CLI (`mmdc`): its Chrome (Puppeteer) is installed to `/usr/local/share/puppeteer`, so every user can render
-    diagrams. The wrapper `/usr/local/bin/mmdc` passes a Puppeteer configuration with `--no-sandbox` (Chrome can't use
+  * Mermaid CLI (`mmdc`): its browser (Puppeteer's `chrome-headless-shell`) is installed to
+    `/usr/local/share/puppeteer`, so every user can render diagrams. The wrapper `/usr/local/bin/mmdc` passes a Puppeteer configuration with `--no-sandbox` (Chrome can't use
     its sandbox in a container), unless an own one is passed with `-p`.
 
 #### Sphinx configuration in `conf.py`
