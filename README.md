@@ -70,8 +70,9 @@ docker image run --rm -it -v $(pwd):/latex pytooling/miktex:latest
 ```
 
 ## MiKTeX Docker Image
-MiKTeX downloads packages from a fixed repository, by default the CTAN mirror of FAU Erlangen (Germany): build
-argument `MIKTEX_REPOSITORY` of `Dockerfile` (MiKTeX setting `[MPM]RemoteRepository`).
+MiKTeX's Debian packages and its packages come from a fixed CTAN mirror, by default FAU Erlangen (Germany): build
+argument `CTAN_MIRROR` of `Dockerfile` (apt source `<mirror>/systems/win32/miktex/setup/deb`, MiKTeX setting
+`[MPM]RemoteRepository` = `<mirror>/systems/win32/miktex/tm/packages/`).
 
 ### Installed Tools
 
