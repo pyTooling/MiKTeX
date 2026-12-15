@@ -113,7 +113,9 @@ MiKTeX:
 
 Additional Debian Packages: [Sphinx.packages](Sphinx.packages)
 * Node.js LTS (from [NodeSource](https://github.com/nodesource/distributions), incl. npm): [Sphinx.npm](Sphinx.npm)
-  * Mermaid
+  * Mermaid CLI (`mmdc`): its Chrome (Puppeteer) is installed to `/usr/local/share/puppeteer`, so every user can render
+    diagrams. The wrapper `/usr/local/bin/mmdc` passes a Puppeteer configuration with `--no-sandbox` (Chrome can't use
+    its sandbox in a container), unless an own one is passed with `-p`.
 
 #### Sphinx configuration in `conf.py`
 
