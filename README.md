@@ -112,7 +112,7 @@ MiKTeX:
 * Sphinx specific package list: [Sphinx.list](Sphinx.list)
 
 Additional Debian Packages: [Sphinx.packages](Sphinx.packages)
-* nodejs: [Sphinx.npm](Sphinx.npm)
+* Node.js LTS (from [NodeSource](https://github.com/nodesource/distributions), incl. npm): [Sphinx.npm](Sphinx.npm)
   * Mermaid
 
 #### Sphinx configuration in `conf.py`
