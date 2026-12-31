@@ -119,7 +119,10 @@
 \newunicodechar{≤}{\ensuremath{\le}}
 \newunicodechar{≥}{\ensuremath{\ge}}
 \newunicodechar{±}{\ensuremath{\pm}}
-\newunicodechar{—}{---}
+\newunicodechar{—}{\char"2014\relax}                   % Em Dash                        U+2014
+% Longer dashes aren't part of the fonts. Each is one line, as two em dashes have a gap in between in some fonts.
+\newunicodechar{⸺}{\mbox{\kern.05em\rule[.24em]{1.6em}{.05em}\kern.05em}} % Two-Em Dash            U+2E3A
+\newunicodechar{⸻}{\mbox{\kern.05em\rule[.24em]{2.4em}{.05em}\kern.05em}} % Three-Em Dash          U+2E3B
 \newunicodechar{…}{\dots}
 %\newunicodechar{␣}{     }                             % open box = visible space U+2423
 \newunicodechar{⟲}{\ensuremath{\acwopencirclearrow}}   % circular arrow counterclockwise U+27F2
