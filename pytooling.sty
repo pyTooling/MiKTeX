@@ -135,6 +135,10 @@
 \newunicodechar{↙}{\ensuremath{\swarrow}}              %  U+2199
 \newunicodechar{➚}{\ensuremath{\nearrow}}              % WORKAROUND FOR Heavy North East Arrow     U+279A
 
+\ifx\pytooling@fontfamily\pytooling@ff@libertinus             % Libertinus Mono has this line as U+2503 only
+  \newunicodechar{│}{{\ttfamily ┃}}                       % Box Drawings Light Vertical U+2502
+\fi
+
 %\newunicodechar{⭠}{\ensuremath{⭠}}            % Leftwards Triangle-Headed Arrow U+2B60
 %\newunicodechar{⭡}{\ensuremath{⭡}}             % Upwards Triangle-Headed Arrow U+2B61
 %\newunicodechar{⭢}{\ensuremath{⭢}}            % Rightwards Triangle-Headed Arrow U+2B62
@@ -290,6 +294,7 @@
 \newunicodechar{📑}{\emoji{📑}}   % Bookmark Tabs                      U+1F4D1
 \newunicodechar{🗒}{\emoji{🗒}}   % Spiral Note Pad                    U+1F5D2
 \newunicodechar{✏}{\emoji{✏}}   % Pencil                             U+270F
+\newunicodechar{✎}{\emoji{✏}}   % Lower Right Pencil                 U+270E
 % Documents, data and tools
 \newunicodechar{📃}{\emoji{📃}}   % Page With Curl                     U+1F4C3
 \newunicodechar{📜}{\emoji{📜}}   % Scroll                             U+1F4DC

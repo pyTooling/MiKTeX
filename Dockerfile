@@ -17,9 +17,14 @@
 # OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 ARG IMAGE
 ARG MIKTEX_SRC_REPO
+# CTAN mirror for MiKTeX's Debian packages and its package repository; default: FAU Erlangen (Germany).
+# Without it, miktex.org redirects apt and every MiKTeX process to a random mirror - an unreachable one broke builds
+# and runs ('Unable to connect', 'Could not connect to server').
+ARG CTAN_MIRROR=https://ftp.fau.de/ctan
 
 FROM ${IMAGE}
 ARG MIKTEX_SRC_REPO
+ARG CTAN_MIRROR
 
 # Install dependencies via apt-get
 RUN --mount=type=bind,target=/context \
@@ -35,7 +40,7 @@ RUN ln -sf /bin/bash /bin/sh
 
 # Install MikTeX
 RUN curl -fsSL https://miktex.org/download/key | gpg --dearmor -o /usr/share/keyrings/miktex.gpg
-RUN echo "deb [signed-by=/usr/share/keyrings/miktex.gpg] https://miktex.org/download/debian ${MIKTEX_SRC_REPO} universe" | tee /etc/apt/sources.list.d/miktex.list
+RUN echo "deb [signed-by=/usr/share/keyrings/miktex.gpg] ${CTAN_MIRROR}/systems/win32/miktex/setup/deb ${MIKTEX_SRC_REPO} universe" | tee /etc/apt/sources.list.d/miktex.list
 # Install dependencies via apt-get
 RUN --mount=type=bind,target=/context \
     apt-get update \
@@ -49,6 +54,7 @@ RUN miktexsetup --shared=yes finish
 
 # Enable automatic package installations
 RUN initexmf --admin --set-config-value [MPM]AutoInstall=1
+RUN initexmf --admin --set-config-value [MPM]RemoteRepository=${CTAN_MIRROR}/systems/win32/miktex/tm/packages/
 
 # Change line length settings in 'texmfapp.ini'
 RUN configFile="$(find /usr/local/share/miktex-texmf -name "texmfapp.ini" 2>/dev/null | head -n 1)"; \
