@@ -21,12 +21,15 @@ ARG MIKTEX_SRC_REPO
 # Without it, miktex.org redirects apt and every MiKTeX process to a random mirror - an unreachable one broke builds
 # and runs ('Unable to connect', 'Could not connect to server').
 ARG CTAN_MIRROR=https://ftp.fau.de/ctan
+# Mirrors used while the image is built, if the first one can't be reached; default: GWDG Goettingen and TU Chemnitz.
+ARG CTAN_FALLBACK_MIRRORS="https://ftp.gwdg.de/pub/ctan https://ftp.tu-chemnitz.de/pub/tex"
 # Fingerprint of the key signing MiKTeX's Debian packages (MiKTeX Packager).
 ARG MIKTEX_SIGNER_FINGERPRINT=D6BC243565B2087BC3F897C9277A7293F59E4889
 
 FROM ${IMAGE}
 ARG MIKTEX_SRC_REPO
 ARG CTAN_MIRROR
+ARG CTAN_FALLBACK_MIRRORS
 ARG MIKTEX_SIGNER_FINGERPRINT
 
 # Install dependencies via apt-get
@@ -42,13 +45,24 @@ RUN --mount=type=bind,target=/context \
 RUN ln -sf /bin/bash /bin/sh
 
 # Install MikTeX
-# The key comes from the same mirror, as https://miktex.org/download/key redirects to a random one. Its fingerprint is
+# The key comes from the same mirrors, as https://miktex.org/download/key redirects to a random one. Its fingerprint is
 # checked, so a mirror can't deliver another key.
-RUN curl -fsSL --retry 5 --retry-all-errors -o /tmp/miktex.key "${CTAN_MIRROR}/systems/win32/miktex/setup/miktex.org.key" \
+RUN printf -- "%s\n" "${CTAN_MIRROR}" ${CTAN_FALLBACK_MIRRORS} > /etc/ctan.mirrors
+RUN while read -r mirror; do \
+      curl -fsSL --connect-timeout 15 --retry 2 --retry-all-errors -o /tmp/miktex.key \
+        "${mirror}/systems/win32/miktex/setup/miktex.org.key" && break; \
+    done < /etc/ctan.mirrors \
  && gpg --batch --show-keys --with-colons /tmp/miktex.key | grep -q "^fpr:::::::::${MIKTEX_SIGNER_FINGERPRINT}:" \
  && gpg --batch --dearmor -o /usr/share/keyrings/miktex.gpg /tmp/miktex.key \
  && rm /tmp/miktex.key
-RUN echo "deb [signed-by=/usr/share/keyrings/miktex.gpg] ${CTAN_MIRROR}/systems/win32/miktex/setup/deb ${MIKTEX_SRC_REPO} universe" | tee /etc/apt/sources.list.d/miktex.list
+# apt takes the first mirror of the list which can be reached.
+RUN priority=0; \
+    while read -r mirror; do \
+      priority=$((priority + 1)); \
+      printf -- "%s\tpriority:%s\n" "${mirror}/systems/win32/miktex/setup/deb" "${priority}"; \
+    done < /etc/ctan.mirrors | tee /etc/apt/miktex.mirrors \
+ && echo "deb [signed-by=/usr/share/keyrings/miktex.gpg] mirror+file:/etc/apt/miktex.mirrors ${MIKTEX_SRC_REPO} universe" \
+    | tee /etc/apt/sources.list.d/miktex.list
 # Install dependencies via apt-get
 RUN --mount=type=bind,target=/context \
     apt-get update \
@@ -89,8 +103,8 @@ ENV HOME=/latex
 
 # Install LaTeX packages
 RUN --mount=type=bind,target=/context \
-     miktex --admin --verbose packages update-package-database \
- && (miktex --admin --verbose packages install --package-id-file /context/Packages.list || (cat /var/log/miktex/mpmcli_admin.log && exit 1)) \
+    install -m 755 /context/miktex.install.sh /usr/local/bin/miktex.install.sh \
+ && miktex.install.sh /context/Packages.list \
  && mkdir -p /usr/local/share/miktex-texmf/tex/latex/pytooling \
  && cp /context/pytooling.sty /usr/local/share/miktex-texmf/tex/latex/pytooling/ \
  && initexmf --admin --update-fndb \

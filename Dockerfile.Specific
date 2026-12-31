@@ -56,6 +56,5 @@ RUN --mount=type=bind,target=/context \
     fi
 
 RUN --mount=type=bind,target=/context \
-     miktex --admin --verbose packages update-package-database \
-  && (miktex --admin --verbose packages install --package-id-file /context/Packages.list || (cat /var/log/miktex/mpmcli_admin.log && exit 1)) \
+     miktex.install.sh /context/Packages.list \
   && initexmf --admin --update-fndb
