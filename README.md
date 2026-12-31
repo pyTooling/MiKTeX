@@ -72,7 +72,11 @@ docker image run --rm -it -v $(pwd):/latex pytooling/miktex:latest
 ## MiKTeX Docker Image
 MiKTeX's Debian packages and its packages come from a fixed CTAN mirror, by default FAU Erlangen (Germany): build
 argument `CTAN_MIRROR` of `Dockerfile` (apt source `<mirror>/systems/win32/miktex/setup/deb`, MiKTeX setting
-`[MPM]RemoteRepository` = `<mirror>/systems/win32/miktex/tm/packages/`).
+`[MPM]RemoteRepository` = `<mirror>/systems/win32/miktex/tm/packages/`). The key signing the Debian packages comes from
+this mirror, too. The build checks its fingerprint (build argument `MIKTEX_SIGNER_FINGERPRINT`).
+
+If this mirror can't be reached while an image is built, the next one is used: build argument `CTAN_FALLBACK_MIRRORS`, by
+default GWDG Göttingen and TU Chemnitz. A document compiled with the image uses `CTAN_MIRROR` only.
 
 ### Installed Tools
 
