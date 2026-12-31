@@ -52,3 +52,12 @@ Symbols
 :U+2B61 Upwards Triangle-Headed Arrow:   ???
 :U+2B62 Rightwards Triangle-Headed Arrow: ???
 :U+2B63 Downwards Triangle-Headed Arrow: ???
+:U+2502 Box Drawings Light Vertical:     │
+
+.. code-block:: text
+
+   package
+   ├─ module
+   │  ├─ class
+   │  └─ function
+   └─ module

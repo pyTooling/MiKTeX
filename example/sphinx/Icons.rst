@@ -138,6 +138,7 @@ Unicode Icons
 :U+1F4D1 Bookmark Tabs:                      📑
 :U+1F5D2 Spiral Note Pad:                    🗒
 :U+270F Pencil:                              ✏
+:U+270E Lower Right Pencil:                  ✎
 :U+1F4C3 Page With Curl:                     📃
 :U+1F4DC Scroll:                             📜
 :U+1F4DA Books:                              📚
