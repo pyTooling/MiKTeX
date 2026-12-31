@@ -8,6 +8,7 @@ Symbols
 :U+00B1 Plus-minus sign:                 ±
 :U+2014 Em Dash:                         —
 :U+2E3A Two-Em Dash:                     ⸺
+:U+2E3B Three-Em Dash:                   ⸻
 :U+2190 Leftward Arrow:                  ←
 :U+2191 Upward Arrow:                    ↑
 :U+2192 Rightward Arrow:                 →
