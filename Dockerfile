@@ -21,10 +21,13 @@ ARG MIKTEX_SRC_REPO
 # Without it, miktex.org redirects apt and every MiKTeX process to a random mirror - an unreachable one broke builds
 # and runs ('Unable to connect', 'Could not connect to server').
 ARG CTAN_MIRROR=https://ftp.fau.de/ctan
+# Fingerprint of the key signing MiKTeX's Debian packages (MiKTeX Packager).
+ARG MIKTEX_KEY_FINGERPRINT=D6BC243565B2087BC3F897C9277A7293F59E4889
 
 FROM ${IMAGE}
 ARG MIKTEX_SRC_REPO
 ARG CTAN_MIRROR
+ARG MIKTEX_KEY_FINGERPRINT
 
 # Install dependencies via apt-get
 RUN --mount=type=bind,target=/context \
@@ -39,7 +42,12 @@ RUN --mount=type=bind,target=/context \
 RUN ln -sf /bin/bash /bin/sh
 
 # Install MikTeX
-RUN curl -fsSL https://miktex.org/download/key | gpg --dearmor -o /usr/share/keyrings/miktex.gpg
+# The key comes from the same mirror, as https://miktex.org/download/key redirects to a random one. Its fingerprint is
+# checked, so a mirror can't deliver another key.
+RUN curl -fsSL --retry 5 --retry-all-errors -o /tmp/miktex.key "${CTAN_MIRROR}/systems/win32/miktex/setup/miktex.org.key" \
+ && gpg --batch --show-keys --with-colons /tmp/miktex.key | grep -q "^fpr:::::::::${MIKTEX_KEY_FINGERPRINT}:" \
+ && gpg --batch --dearmor -o /usr/share/keyrings/miktex.gpg /tmp/miktex.key \
+ && rm /tmp/miktex.key
 RUN echo "deb [signed-by=/usr/share/keyrings/miktex.gpg] ${CTAN_MIRROR}/systems/win32/miktex/setup/deb ${MIKTEX_SRC_REPO} universe" | tee /etc/apt/sources.list.d/miktex.list
 # Install dependencies via apt-get
 RUN --mount=type=bind,target=/context \
